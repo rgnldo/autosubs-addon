@@ -1,6 +1,6 @@
 name = "autosubs-addon"
 main = "worker.ts"
-compatibility_date = "2026-12-30"
+compatibility_date = "2026-12-01"
 
 # Optional defaults for the unconfigured /manifest.json and /configure page.
 # Configure secrets (like AUTO_SUBS_API_KEY and TOKEN_SECRET) with:

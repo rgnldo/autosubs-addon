@@ -81,7 +81,7 @@ Testes e verificações:
 deno task check   # tipos
 deno lint
 deno fmt --check
-deno task test    # 42 testes offline com fetch mockado
+deno task test    # 43 testes offline com fetch mockado
 ```
 
 ---
@@ -239,7 +239,7 @@ Os IDs de episódio seguem o padrão Stremio `tt1234567:1:2` (IMDb + temporada +
 │   ├── ui.ts               # página /configure
 │   ├── http.ts             # utilitários Web-standard
 │   └── assets.ts           # logo SVG/PNG embutido
-├── tests/                  # 42 testes offline (fetch mockado)
+├── tests/                  # 43 testes offline (fetch mockado)
 ├── scripts/smoke.ts        # teste ao vivo com OpenSubtitles + Google reais
 ├── public/assets/          # logo em SVG e PNG (fonte)
 ├── Dockerfile / docker-compose.yml
