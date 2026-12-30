@@ -177,8 +177,8 @@ Todas são opcionais. Veja também [`.env.example`](.env.example).
 | `OPENSUBTITLES_BASE` | `https://opensubtitles-v3.strem.io` | Proxy OpenSubtitles v3 usado como fonte pública. |
 | `ALLOWED_SOURCE_HOSTS` | — | Domínios extras (separados por vírgula) permitidos como origem de SRT público. |
 | `TRANSLATE_CONCURRENCY` | `3` | Requisições simultâneas ao Google Translate (1–6). |
-| `MAX_BATCH_CHARS` | `5000` | Tamanho máximo codificado de cada lote de tradução. |
-| `MAX_BATCH_ITEMS` | `35` | Máximo de cues por lote. |
+| `MAX_BATCH_CHARS` | `6500` | Tamanho máximo codificado de cada lote de tradução. |
+| `MAX_BATCH_ITEMS` | `50` | Máximo de cues por lote. |
 | `TRANSLATE_TIMEOUT_MS` | `20000` | Timeout de cada chamada de tradução. |
 | `TOKEN_SECRET` | constante interna | Segredo HMAC dos tokens de SRT. **Defina um valor aleatório em produção.** |
 | `SRT_CACHE_TTL_MS` | `21600000` | Tempo de cache em memória do SRT traduzido (6 h). |

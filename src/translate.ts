@@ -133,8 +133,8 @@ function hasLettersIn(text: string): boolean {
 /** Splits texts into GET-sized batches (encoded URL length + item count). */
 export function makeBatches(
   texts: string[],
-  maxChars = 5000,
-  maxItems = 35,
+  maxChars = 6500,
+  maxItems = 50,
 ): string[][] {
   const batches: string[][] = [];
   let current: string[] = [];
@@ -418,8 +418,8 @@ export async function translateTexts(
   const fetchImpl = options.fetchImpl ?? fetch;
   const sleepImpl = options.sleepImpl ?? sleep;
   const concurrency = Math.max(1, Math.min(8, options.concurrency ?? 3));
-  const maxChars = Math.max(500, Math.min(7000, options.maxChars ?? 5000));
-  const maxItems = Math.max(1, Math.min(60, options.maxItems ?? 35));
+  const maxChars = Math.max(500, Math.min(7000, options.maxChars ?? 6500));
+  const maxItems = Math.max(1, Math.min(60, options.maxItems ?? 50));
   const timeoutMs = Math.max(1000, options.timeoutMs ?? 20000);
 
   if (!texts.length) return [];

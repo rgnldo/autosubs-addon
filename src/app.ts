@@ -438,8 +438,8 @@ async function producePublicSrt(
     sourceLang: payload.source,
     targetLang: payload.target,
     concurrency: envInt(env, "TRANSLATE_CONCURRENCY", 3, 1, 6),
-    maxChars: envInt(env, "MAX_BATCH_CHARS", 5000, 500, 7000),
-    maxItems: envInt(env, "MAX_BATCH_ITEMS", 35, 1, 60),
+    maxChars: envInt(env, "MAX_BATCH_CHARS", 6500, 500, 7000),
+    maxItems: envInt(env, "MAX_BATCH_ITEMS", 50, 1, 60),
     timeoutMs: envInt(env, "TRANSLATE_TIMEOUT_MS", 20000, 2000, 60000),
     fetchImpl,
   });
