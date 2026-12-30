@@ -582,10 +582,13 @@ async function handleTestKey(
     const err = error instanceof AutoSubsError
       ? error
       : new AutoSubsError("unknown", errorMessage(error));
+    const safeMessage = redactSecrets(err.message, [key]);
     return jsonResponse({
       ok: false,
       error: err.code,
-      message: redactSecrets(err.message, [key]),
+      // Keep the friendly Portuguese mapping in the UI when upstream only
+      // echoed the error code (e.g. message === "invalid_key").
+      message: safeMessage && safeMessage !== err.code ? safeMessage : undefined,
     });
   }
 }

@@ -175,7 +175,8 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
   .engine-card .ec-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,0.06); font-size: 0.95rem; }
   .engine-card .ec-title { font-weight: 680; font-size: 0.92rem; }
   .engine-card .ec-desc { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
-  .engine-card .ec-tag { position: absolute; top: 11px; right: 10px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ok); background: rgba(78, 230, 168, 0.10); border: 1px solid rgba(78, 230, 168, 0.24); border-radius: 999px; padding: 2px 7px; }
+  .engine-card .ec-tag { align-self: flex-start; font-size: 0.62rem; font-weight: 700; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ok); background: rgba(78, 230, 168, 0.10); border: 1px solid rgba(78, 230, 168, 0.24); border-radius: 999px; padding: 2px 7px; }
+  .engine-card .ec-tag-spacer { visibility: hidden; }
   .engine-card.selected { border-color: rgba(73, 224, 231, 0.72); background: linear-gradient(180deg, rgba(73, 224, 231, 0.10), rgba(162, 118, 255, 0.06)); box-shadow: 0 0 0 3px rgba(73, 224, 231, 0.07); }
   .engine-card.selected .ec-icon { background: rgba(73, 224, 231, 0.16); }
 
@@ -362,11 +363,13 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
             </label>
             <label class="engine-card" data-engine="autosubs">
               <input type="radio" name="engine" value="autosubs"${checked("autosubs")}>
+              <span class="ec-tag ec-tag-spacer" aria-hidden="true">·</span>
               <span class="ec-top"><span class="ec-icon">🧠</span><span class="ec-title">Auto-Subs IA</span></span>
               <span class="ec-desc">Somente a API do Auto-Subs. Precisa de chave e conta; consome o limite de traduções do seu plano.</span>
             </label>
             <label class="engine-card" data-engine="public">
               <input type="radio" name="engine" value="public"${checked("public")}>
+              <span class="ec-tag ec-tag-spacer" aria-hidden="true">·</span>
               <span class="ec-top"><span class="ec-icon">🌐</span><span class="ec-title">Público grátis</span></span>
               <span class="ec-desc">OpenSubtitles v3 + Google Translate. Sem chave e sem cadastro; sujeito a limites das APIs públicas.</span>
             </label>
@@ -671,7 +674,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
 
   function explainError(data) {
     if (!data) return "Resposta vazia do servidor.";
-    if (data.message) return data.message;
+    if (data.message && data.message !== data.error) return data.message;
     switch (data.error) {
       case "invalid_key": return "Chave inválida. Copie novamente em dash.auto-subs.com → Settings / Installation.";
       case "network": return "Não foi possível falar com o Auto-Subs agora. Tente de novo em instantes.";
