@@ -1,0 +1,17 @@
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Caches
+.cache/
+*.log
+
+# Deno
+deno.lock
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+services:
+  autosubs-addon:
+    build: .
+    container_name: autosubs-addon
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # All variables are optional. See README.md / .env.example.
+      DEFAULT_ENGINE: ${DEFAULT_ENGINE:-auto}
+      DEFAULT_TARGET_LANG: ${DEFAULT_TARGET_LANG:-pt-BR}
+      DEFAULT_DUAL: ${DEFAULT_DUAL:-false}
+      DEFAULT_HEARING: ${DEFAULT_HEARING:-true}
+      MAX_PUBLIC_TRACKS: ${MAX_PUBLIC_TRACKS:-3}
+      AUTO_SUBS_API_KEY: ${AUTO_SUBS_API_KEY:-}
+      AUTO_SUBS_API_BASE: ${AUTO_SUBS_API_BASE:-https://kodi.auto-subs.com}
+      AUTO_SUBS_WAIT_MS: ${AUTO_SUBS_WAIT_MS:-115000}
+      OPENSUBTITLES_BASE: ${OPENSUBTITLES_BASE:-https://opensubtitles-v3.strem.io}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      TOKEN_SECRET: ${TOKEN_SECRET:-}
