@@ -2,8 +2,8 @@
  * Supported target languages.
  *
  * The 39 entries mirror the languages Auto-Subs supports (32 interface
- * languages + 7 target-only languages). `stremio` is the ISO 639-2/B code
- * used in the subtitle response (Nuvio maps `pob` to pt-BR), `google` is the
+ * languages + 7 target-only languages). `iso3` is the ISO 639-2/B code
+ * used in the subtitle response (`pob` maps to pt-BR), `google` is the
  * target code accepted by the keyless Google Translate endpoint and
  * `autoSubs` is the code3 Auto-Subs uses in its API.
  */
@@ -14,8 +14,8 @@ export interface LangDef {
   name: string;
   /** Endonym shown in the picker. */
   native: string;
-  /** ISO 639-2/B code sent to Stremio/Nuvio in `subtitles[].lang`. */
-  stremio: string;
+  /** ISO 639-2/B code sent in `subtitles[].lang` (pob = pt-BR). */
+  iso3: string;
   /** Target code for Google Translate. */
   google: string;
   /** Auto-Subs code3, or "" when Auto-Subs does not support the language. */
@@ -30,7 +30,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "pt-BR",
     name: "Portuguese (Brazil)",
     native: "Português (Brasil)",
-    stremio: "pob",
+    iso3: "pob",
     google: "pt-BR",
     autoSubs: "por",
     flag: "🇧🇷",
@@ -40,7 +40,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "en",
     name: "English",
     native: "English",
-    stremio: "eng",
+    iso3: "eng",
     google: "en",
     autoSubs: "eng",
     flag: "🇬🇧",
@@ -50,7 +50,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "es",
     name: "Spanish",
     native: "Español",
-    stremio: "spa",
+    iso3: "spa",
     google: "es",
     autoSubs: "spa",
     flag: "🇪🇸",
@@ -60,7 +60,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "pt-PT",
     name: "Portuguese (Portugal)",
     native: "Português (Portugal)",
-    stremio: "por",
+    iso3: "por",
     google: "pt-PT",
     autoSubs: "pot",
     flag: "🇵🇹",
@@ -70,7 +70,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "fr",
     name: "French",
     native: "Français",
-    stremio: "fra",
+    iso3: "fra",
     google: "fr",
     autoSubs: "fre",
     flag: "🇫🇷",
@@ -80,7 +80,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "de",
     name: "German",
     native: "Deutsch",
-    stremio: "deu",
+    iso3: "deu",
     google: "de",
     autoSubs: "ger",
     flag: "🇩🇪",
@@ -90,7 +90,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "it",
     name: "Italian",
     native: "Italiano",
-    stremio: "ita",
+    iso3: "ita",
     google: "it",
     autoSubs: "ita",
     flag: "🇮🇹",
@@ -100,7 +100,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "nl",
     name: "Dutch",
     native: "Nederlands",
-    stremio: "nld",
+    iso3: "nld",
     google: "nl",
     autoSubs: "dut",
     flag: "🇳🇱",
@@ -110,7 +110,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "pl",
     name: "Polish",
     native: "Polski",
-    stremio: "pol",
+    iso3: "pol",
     google: "pl",
     autoSubs: "pol",
     flag: "🇵🇱",
@@ -120,7 +120,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ru",
     name: "Russian",
     native: "Русский",
-    stremio: "rus",
+    iso3: "rus",
     google: "ru",
     autoSubs: "rus",
     flag: "🇷🇺",
@@ -130,7 +130,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "uk",
     name: "Ukrainian",
     native: "Українська",
-    stremio: "ukr",
+    iso3: "ukr",
     google: "uk",
     autoSubs: "ukr",
     flag: "🇺🇦",
@@ -140,7 +140,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "cs",
     name: "Czech",
     native: "Čeština",
-    stremio: "ces",
+    iso3: "ces",
     google: "cs",
     autoSubs: "cze",
     flag: "🇨🇿",
@@ -150,7 +150,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "sk",
     name: "Slovak",
     native: "Slovenčina",
-    stremio: "slo",
+    iso3: "slo",
     google: "sk",
     autoSubs: "slo",
     flag: "🇸🇰",
@@ -160,7 +160,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "hu",
     name: "Hungarian",
     native: "Magyar",
-    stremio: "hun",
+    iso3: "hun",
     google: "hu",
     autoSubs: "hun",
     flag: "🇭🇺",
@@ -170,7 +170,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ro",
     name: "Romanian",
     native: "Română",
-    stremio: "rum",
+    iso3: "rum",
     google: "ro",
     autoSubs: "rum",
     flag: "🇷🇴",
@@ -180,7 +180,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "bg",
     name: "Bulgarian",
     native: "Български",
-    stremio: "bul",
+    iso3: "bul",
     google: "bg",
     autoSubs: "bul",
     flag: "🇧🇬",
@@ -190,7 +190,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "hr",
     name: "Croatian",
     native: "Hrvatski",
-    stremio: "hrv",
+    iso3: "hrv",
     google: "hr",
     autoSubs: "hrv",
     flag: "🇭🇷",
@@ -200,7 +200,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "sr",
     name: "Serbian",
     native: "Српски",
-    stremio: "srp",
+    iso3: "srp",
     google: "sr",
     autoSubs: "srp",
     flag: "🇷🇸",
@@ -210,7 +210,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "el",
     name: "Greek",
     native: "Ελληνικά",
-    stremio: "ell",
+    iso3: "ell",
     google: "el",
     autoSubs: "gre",
     flag: "🇬🇷",
@@ -220,7 +220,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "tr",
     name: "Turkish",
     native: "Türkçe",
-    stremio: "tur",
+    iso3: "tur",
     google: "tr",
     autoSubs: "tur",
     flag: "🇹🇷",
@@ -230,7 +230,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ar",
     name: "Arabic",
     native: "العربية",
-    stremio: "ara",
+    iso3: "ara",
     google: "ar",
     autoSubs: "ara",
     flag: "🇸🇦",
@@ -241,7 +241,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "he",
     name: "Hebrew",
     native: "עברית",
-    stremio: "heb",
+    iso3: "heb",
     google: "he",
     autoSubs: "heb",
     flag: "🇮🇱",
@@ -252,7 +252,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "fa",
     name: "Persian",
     native: "فارسی",
-    stremio: "fas",
+    iso3: "fas",
     google: "fa",
     autoSubs: "per",
     flag: "🇮🇷",
@@ -263,7 +263,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ur",
     name: "Urdu",
     native: "اردو",
-    stremio: "urd",
+    iso3: "urd",
     google: "ur",
     autoSubs: "urd",
     flag: "🇵🇰",
@@ -274,7 +274,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "hi",
     name: "Hindi",
     native: "हिन्दी",
-    stremio: "hin",
+    iso3: "hin",
     google: "hi",
     autoSubs: "hin",
     flag: "🇮🇳",
@@ -284,7 +284,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "bn",
     name: "Bengali",
     native: "বাংলা",
-    stremio: "ben",
+    iso3: "ben",
     google: "bn",
     autoSubs: "ben",
     flag: "🇧🇩",
@@ -294,7 +294,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ta",
     name: "Tamil",
     native: "தமிழ்",
-    stremio: "tam",
+    iso3: "tam",
     google: "ta",
     autoSubs: "tam",
     flag: "🇮🇳",
@@ -304,7 +304,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "id",
     name: "Indonesian",
     native: "Bahasa Indonesia",
-    stremio: "ind",
+    iso3: "ind",
     google: "id",
     autoSubs: "ind",
     flag: "🇮🇩",
@@ -314,7 +314,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ms",
     name: "Malay",
     native: "Bahasa Melayu",
-    stremio: "may",
+    iso3: "may",
     google: "ms",
     autoSubs: "may",
     flag: "🇲🇾",
@@ -324,7 +324,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "vi",
     name: "Vietnamese",
     native: "Tiếng Việt",
-    stremio: "vie",
+    iso3: "vie",
     google: "vi",
     autoSubs: "vie",
     flag: "🇻🇳",
@@ -334,7 +334,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "th",
     name: "Thai",
     native: "ไทย",
-    stremio: "tha",
+    iso3: "tha",
     google: "th",
     autoSubs: "tha",
     flag: "🇹🇭",
@@ -344,7 +344,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ja",
     name: "Japanese",
     native: "日本語",
-    stremio: "jpn",
+    iso3: "jpn",
     google: "ja",
     autoSubs: "jpn",
     flag: "🇯🇵",
@@ -354,7 +354,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "ko",
     name: "Korean",
     native: "한국어",
-    stremio: "kor",
+    iso3: "kor",
     google: "ko",
     autoSubs: "kor",
     flag: "🇰🇷",
@@ -364,7 +364,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "zh",
     name: "Chinese",
     native: "中文",
-    stremio: "chi",
+    iso3: "chi",
     google: "zh-CN",
     autoSubs: "chi",
     flag: "🇨🇳",
@@ -374,7 +374,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "sv",
     name: "Swedish",
     native: "Svenska",
-    stremio: "swe",
+    iso3: "swe",
     google: "sv",
     autoSubs: "swe",
     flag: "🇸🇪",
@@ -384,7 +384,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "no",
     name: "Norwegian",
     native: "Norsk",
-    stremio: "nor",
+    iso3: "nor",
     google: "no",
     autoSubs: "nor",
     flag: "🇳🇴",
@@ -394,7 +394,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "da",
     name: "Danish",
     native: "Dansk",
-    stremio: "dan",
+    iso3: "dan",
     google: "da",
     autoSubs: "dan",
     flag: "🇩🇰",
@@ -404,7 +404,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "fi",
     name: "Finnish",
     native: "Suomi",
-    stremio: "fin",
+    iso3: "fin",
     google: "fi",
     autoSubs: "fin",
     flag: "🇫🇮",
@@ -414,7 +414,7 @@ export const LANGUAGES: readonly LangDef[] = [
     id: "sq",
     name: "Albanian",
     native: "Shqip",
-    stremio: "alb",
+    iso3: "alb",
     google: "sq",
     autoSubs: "alb",
     flag: "🇦🇱",
@@ -473,21 +473,21 @@ export function fromAutoSubsCode(code: unknown): LangDef | undefined {
 }
 
 /**
- * OpenSubtitles / Stremio code → language. Here `pob` is Brazilian
+ * OpenSubtitles / ISO 639-2/B code → language. Here `pob` is Brazilian
  * Portuguese and `por` is European Portuguese.
  */
-export function fromStremioCode(code: unknown): LangDef | undefined {
+export function fromIso3Code(code: unknown): LangDef | undefined {
   const direct = lookup(code);
-  if (direct && direct.stremio === String(code).trim().toLowerCase()) return direct;
+  if (direct && direct.iso3 === String(code).trim().toLowerCase()) return direct;
   const key = String(code ?? "").trim().toLowerCase();
   if (key === "pob" || key === "pb") return findLang("pt-BR");
   if (key === "por") return findLang("pt-PT");
-  return LANGUAGES.find((lang) => lang.stremio === key);
+  return LANGUAGES.find((lang) => lang.iso3 === key);
 }
 
-/** Maps an OpenSubtitles/Stremio language code to a Google source code. */
-export function stremioCodeToGoogle(code: unknown): string {
-  const lang = fromStremioCode(code) ?? lookup(code);
+/** Maps an OpenSubtitles / ISO 639-2/B code to a Google source code. */
+export function iso3CodeToGoogle(code: unknown): string {
+  const lang = fromIso3Code(code) ?? lookup(code);
   return lang?.google ?? "auto";
 }
 

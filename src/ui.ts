@@ -49,7 +49,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoSubs Tradutor — configure seu addon</title>
-<meta name="description" content="Configure o AutoSubs Tradutor: legendas traduzidas por IA para Stremio e Nuvio com Auto-Subs ou tradução pública gratuita.">
+<meta name="description" content="Configure o AutoSubs Tradutor: legendas traduzidas por IA com Auto-Subs ou tradução pública gratuita, compatível com players de addons.">
 <meta name="theme-color" content="#070812">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -230,7 +230,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
   .btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
   .btn.primary { color: #061014; background: var(--grad); border-color: transparent; box-shadow: 0 12px 30px -14px rgba(73, 224, 231, 0.8); }
   .btn.primary:hover { filter: brightness(1.06); }
-  .btn.stremio { background: rgba(162, 118, 255, 0.13); border-color: rgba(162, 118, 255, 0.42); color: #e3d7ff; }
+  .btn.accent { background: rgba(162, 118, 255, 0.13); border-color: rgba(162, 118, 255, 0.42); color: #e3d7ff; }
   .btn.ghost { background: transparent; }
   .btn.small { min-height: 36px; padding: 7px 11px; font-size: 0.8rem; border-radius: 10px; }
 
@@ -328,7 +328,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
   <header class="topbar">
     <a class="brand" href="/" aria-label="AutoSubs Tradutor — início">
       <img src="/assets/logo.svg" alt="" width="40" height="40">
-      <span>AutoSubs Tradutor<small>Stremio · Nuvio</small></span>
+      <span>AutoSubs Tradutor<small>Addon de legendas</small></span>
     </a>
     <nav class="nav" aria-label="Navegação">
       <a href="#como-funciona">Como funciona</a>
@@ -339,7 +339,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
 
   <main>
     <section class="hero">
-      <span class="eyebrow"><span class="pulse"></span> Addon de legendas para Stremio e Nuvio</span>
+      <span class="eyebrow"><span class="pulse"></span> Tradução automática de legendas</span>
       <h1>Legendas no seu idioma, <span class="grad">mesmo quando ainda não existem.</span></h1>
       <p class="lede">Escolha o motor, o idioma e gere seu link de instalação em segundos. Com a chave do Auto-Subs você usa a IA oficial da sua conta; sem chave, o modo público busca e traduz legendas de graça.</p>
       <div class="chips">
@@ -438,17 +438,13 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
 
       <aside class="panel result-panel" aria-label="Link de instalação">
         <div class="result-head"><span class="dot" aria-hidden="true"></span><h2>Seu addon está pronto</h2></div>
-        <p class="result-sub">O link abaixo já leva todas as suas escolhas. Copie e instale no Nuvio ou no Stremio.</p>
+        <p class="result-sub">O link abaixo já leva todas as suas escolhas. Copie e cole no campo de URL de addon do seu player.</p>
         <div class="summary" id="summary" aria-live="polite"></div>
         <label class="field-label" for="manifest-url">URL do manifesto</label>
         <textarea id="manifest-url" readonly spellcheck="false" aria-label="URL do manifesto"></textarea>
         <div class="actions">
           <button class="btn primary" type="button" id="copy-btn">Copiar URL</button>
-          <a class="btn stremio" id="stremio-btn" href="#">Instalar no Stremio</a>
-        </div>
-        <div class="actions">
-          <button class="btn ghost" type="button" id="copy-nuvio">Copiar p/ Nuvio</button>
-          <button class="btn ghost" type="button" id="test-manifest">Testar manifesto</button>
+          <button class="btn accent" type="button" id="test-manifest">Testar manifesto</button>
         </div>
         <div class="privacy-note">
           <span aria-hidden="true">🔒</span>
@@ -456,7 +452,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
         </div>
         <p class="result-foot">ID do addon: <code>org.rgnldo.autosubs.translator</code> · v${
     escapeHtml(ADDON_VERSION)
-  }</p>
+  } · <a id="open-manifest-link" href="#" target="_blank" rel="noopener">abrir manifesto</a></p>
       </aside>
     </section>
 
@@ -478,7 +474,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
         <article class="info-card">
           <span class="ico" aria-hidden="true">🎬</span>
           <h3>3. Devolve o SRT ao player</h3>
-          <p>Os timestamps não são alterados. O resultado fica em cache no servidor e é entregue com <code>Content-Type</code> de SRT para Stremio, Nuvio e qualquer app compatível.</p>
+          <p>Os timestamps não são alterados. O resultado fica em cache no servidor e é entregue com <code>Content-Type</code> de SRT para qualquer player compatível com addons.</p>
         </article>
       </div>
     </section>
@@ -486,27 +482,27 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
     <section class="section" id="instalar">
       <p class="section-kicker">Instalação</p>
       <h2>Copiou o link? Agora é só colar no app.</h2>
-      <p class="section-lede">O mesmo link funciona no Nuvio e no Stremio. Sempre que mudar uma opção aqui, um novo link é gerado — remova a instalação antiga se não quiser duplicatas.</p>
+      <p class="section-lede">O link funciona em qualquer player que aceite addons por URL de manifesto. Sempre que mudar uma opção aqui, um novo link é gerado — remova a instalação antiga se não quiser duplicatas.</p>
       <div class="install-grid">
         <article class="install-card">
-          <h3>Nuvio <span class="pill">TV · Mobile</span></h3>
+          <h3>Instalação por URL <span class="pill">Passo a passo</span></h3>
           <ol>
-            <li>Toque em <b>Copiar p/ Nuvio</b> no painel acima.</li>
-            <li>Abra <b>Configurações → Geral → Conteúdo e descoberta → Addons</b>.</li>
-            <li>Cole o link no campo <b>Addon URL</b> e selecione <b>Install Addon</b>.</li>
-            <li>Confirme em <b>Done</b>. Durante a reprodução, abra as legendas e escolha a faixa <b>AutoSubs IA</b> no seu idioma.</li>
+            <li>Toque em <b>Copiar URL</b> no painel acima.</li>
+            <li>No app, abra <b>Configurações → Addons → Addon URL</b> (ou o menu equivalente).</li>
+            <li>Cole o link e confirme em <b>Install Addon</b>.</li>
+            <li>Reproduza um filme ou episódio, abra as legendas e escolha a faixa <b>AutoSubs IA</b> no idioma configurado.</li>
           </ol>
-          <p class="install-note"><b>Dica:</b> o Nuvio só mostra idiomas preferidos se a opção “Show only preferred languages” estiver ligada. O código <code>pob</code> é reconhecido como Português (Brasil).</p>
+          <p class="install-note"><b>Dica:</b> o código <code>pob</code> é reconhecido como Português (Brasil). Se o player tiver filtro de idioma preferido, ative a opção para exibir a faixa.</p>
         </article>
         <article class="install-card">
-          <h3>Stremio <span class="pill">Web · Desktop · TV</span></h3>
+          <h3>JSON e manifesto no GitHub <span class="pill">Repositório</span></h3>
           <ol>
-            <li>Toque em <b>Instalar no Stremio</b> — ou copie a URL e abra <b>Addons → Install from URL</b>.</li>
-            <li>Confirme a instalação quando o Stremio perguntar.</li>
-            <li>Reproduza um filme ou episódio e abra o menu de <b>legendas</b>.</li>
-            <li>Escolha a faixa <b>AutoSubs IA</b> no idioma configurado.</li>
+            <li>O repositório guarda <code>manifest.json</code>, <code>config.json</code>, a página de configuração e o código do addon.</li>
+            <li>O GitHub entrega os arquivos estáticos (manifesto, configuração e logo).</li>
+            <li>As rotas <code>/subtitles/...</code> e <code>/srt/...</code> precisam de um runtime (Deno Deploy, Cloudflare Workers ou Docker) publicado a partir do repositório.</li>
+            <li>Use a URL do runtime no campo Addon URL. O configurador em <code>/configure</code> gera o link já com suas opções.</li>
           </ol>
-          <p class="install-note"><b>Dica:</b> se o botão não abrir o app (alguns TVs e navegadores bloqueiam <code>stremio://</code>), use o botão <b>Copiar URL</b> e cole manualmente em Install from URL.</p>
+          <p class="install-note"><b>Importante:</b> colar a URL crua do GitHub carrega o JSON do manifesto, mas o player não consegue pedir legendas a um arquivo estático. O runtime é quem responde pelas legendas.</p>
         </article>
       </div>
     </section>
@@ -532,8 +528,8 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
           <p>No Auto-Subs, um título novo é traduzido na primeira vez que alguém o solicita e pode levar de segundos a alguns minutos; depois fica em cache. O addon aguarda até 2 minutos por padrão (ajustável em <code>AUTO_SUBS_WAIT_MS</code>). No modo público, a tradução normalmente sai em poucos segundos.</p>
         </details>
         <details class="qa">
-          <summary>O addon funciona no GitHub Pages?</summary>
-          <p>O <b>código</b> fica no GitHub, mas o GitHub Pages só serve arquivos estáticos. Como o addon precisa responder em <code>/subtitles/...</code> e traduzir sob demanda, rode-o em Deno Deploy, Cloudflare Workers, Docker ou outro host com HTTPS. O README do repositório traz o passo a passo.</p>
+          <summary>Dá para usar só o GitHub como host do addon?</summary>
+          <p>O <b>GitHub</b> hospeda o repositório, o <code>manifest.json</code>, o <code>config.json</code> e o logo. O GitHub Pages só entrega arquivos estáticos; como o addon precisa responder em <code>/subtitles/...</code> e traduzir sob demanda, o link de instalação precisa vir de um runtime (Deno Deploy, Cloudflare Workers, Docker ou outro host com HTTPS) publicado a partir do repositório. O README traz o passo a passo.</p>
         </details>
       </div>
     </section>
@@ -541,7 +537,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
 
   <footer>
     <div class="foot">
-      <p>AutoSubs Tradutor é um projeto independente, sem vínculo com Auto-Subs, Stremio ou Nuvio. Use apenas com conteúdo que você tem direito de acessar. Código licenciado em MIT.</p>
+      <p>AutoSubs Tradutor é um projeto independente, sem vínculo com Auto-Subs ou com os players de addons. Use apenas com conteúdo que você tem direito de acessar. Código licenciado em MIT.</p>
       <span><a href="${
     escapeHtml(repoUrl)
   }" target="_blank" rel="noopener">Ver código no GitHub ↗</a></span>
@@ -561,7 +557,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
   var dualInput = document.getElementById("dual");
   var hearingInput = document.getElementById("hearing");
   var manifestEl = document.getElementById("manifest-url");
-  var stremioBtn = document.getElementById("stremio-btn");
+  var openManifestLink = document.getElementById("open-manifest-link");
   var summaryEl = document.getElementById("summary");
   var statusEl = document.getElementById("key-status");
   var toastEl = document.getElementById("toast");
@@ -622,7 +618,7 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
     var cfg = buildConfig();
     var url = buildUrl();
     manifestEl.value = url;
-    stremioBtn.href = url.replace(/^https?:\\/\\//, "stremio://");
+    openManifestLink.href = url;
     var langText = langSelect.options[langSelect.selectedIndex] ? langSelect.options[langSelect.selectedIndex].textContent : cfg.lang;
     var langShort = langText.split(" — ")[0] || cfg.lang;
     var keyText = cfg.key ? "chave no link" : (BOOT.hasServerKey ? "chave do servidor" : "sem chave");
@@ -699,23 +695,9 @@ export function renderConfigurePage(options: ConfigurePageOptions): string {
   document.getElementById("copy-btn").addEventListener("click", function () {
     var btn = this;
     copyText(manifestEl.value).then(function (ok) {
-      if (ok) { flashButton(btn, "Copiado!"); toast("URL do manifesto copiada.", "ok"); }
+      if (ok) { flashButton(btn, "Copiado!"); toast("URL do manifesto copiada. Cole no campo Addon URL do seu player.", "ok"); }
       else { manifestEl.focus(); manifestEl.select(); toast("Não foi possível copiar automaticamente. A URL foi selecionada — use Ctrl+C.", "err"); }
     });
-  });
-
-  document.getElementById("copy-nuvio").addEventListener("click", function () {
-    var btn = this;
-    copyText(manifestEl.value).then(function (ok) {
-      if (ok) {
-        flashButton(btn, "Copiado!");
-        toast("Copiado! No Nuvio: Configurações → Geral → Conteúdo e descoberta → Addons → cole em Addon URL → Install Addon.", "ok");
-      } else { toast("Não foi possível copiar. Selecione a URL manualmente.", "err"); }
-    });
-  });
-
-  stremioBtn.addEventListener("click", function () {
-    toast("Se o Stremio não abrir, copie a URL e use Addons → Install from URL.", "");
   });
 
   document.getElementById("test-manifest").addEventListener("click", function () {

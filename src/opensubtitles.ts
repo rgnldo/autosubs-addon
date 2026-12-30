@@ -1,6 +1,6 @@
 import { Env, envString } from "./config.ts";
 import { errorMessage, fetchWithTimeout } from "./http.ts";
-import { fromStremioCode } from "./languages.ts";
+import { fromIso3Code } from "./languages.ts";
 
 export interface SubtitleQuery {
   type: "movie" | "series";
@@ -107,7 +107,7 @@ export function normalizeSourceUrl(raw: string, env: Env): string | null {
   }
 }
 
-/** Searches Stremio's keyless OpenSubtitles v3 proxy. */
+/** Searches the keyless OpenSubtitles v3 proxy. */
 export async function searchOpenSubtitles(
   query: SubtitleQuery,
   env: Env,
@@ -132,7 +132,7 @@ export async function searchOpenSubtitles(
       url,
       {
         headers: {
-          "User-Agent": "AutoSubsAddon/1.0 (Stremio addon)",
+          "User-Agent": "AutoSubsAddon/1.0",
           Accept: "application/json",
         },
       },
@@ -166,7 +166,7 @@ export async function searchOpenSubtitles(
     const normalizedUrl = normalizeSourceUrl(String(item.url ?? ""), env);
     if (!normalizedUrl) continue;
     const langCode = String(item.lang ?? item.language ?? "").trim().toLowerCase();
-    const lang = fromStremioCode(langCode);
+    const lang = fromIso3Code(langCode);
     const name = String(item.subtitleFileName || item.movieReleaseName || `Legenda ${i + 1}`)
       .trim();
     const release = String(item.movieReleaseName || "").trim();
@@ -253,8 +253,7 @@ export async function fetchSourceSubtitle(
       normalized,
       {
         headers: {
-          "User-Agent": "AutoSubsAddon/1.0 (Stremio addon)",
-          Referer: "https://www.stremio.com/",
+          "User-Agent": "AutoSubsAddon/1.0",
           Accept: "*/*",
         },
       },

@@ -78,7 +78,7 @@ export function autoSubsApiRoot(env: Env): string {
 
 function headers(extra: Record<string, string> = {}): Record<string, string> {
   return {
-    "User-Agent": "AutoSubsAddon/1.0 (Stremio/Nuvio addon)",
+    "User-Agent": "AutoSubsAddon/1.0",
     Accept: "application/json, text/plain, */*",
     ...extra,
   };

@@ -10,10 +10,10 @@ import {
   autoSubsCode,
   findLang,
   fromAutoSubsCode,
-  fromStremioCode,
+  fromIso3Code,
+  iso3CodeToGoogle,
   LANGUAGES,
   normalizeLang,
-  stremioCodeToGoogle,
 } from "../src/languages.ts";
 import { signToken, verifyToken } from "../src/token.ts";
 
@@ -25,7 +25,7 @@ Deno.test("languages: 39 unique Auto-Subs languages with required mappings", () 
     39,
   );
   for (const lang of LANGUAGES) {
-    assert(lang.stremio && lang.google && lang.autoSubs, `incomplete language ${lang.id}`);
+    assert(lang.iso3 && lang.google && lang.autoSubs, `incomplete language ${lang.id}`);
   }
   assertEquals(findLang("pt-br")?.id, "pt-BR");
   assertEquals(findLang("Português (Brasil)")?.id, "pt-BR");
@@ -36,16 +36,16 @@ Deno.test("languages: por/pob/pot conventions per provider", () => {
   assertEquals(fromAutoSubsCode("por")?.id, "pt-BR");
   assertEquals(fromAutoSubsCode("pot")?.id, "pt-PT");
   assertEquals(fromAutoSubsCode("eng")?.id, "en");
-  assertEquals(fromStremioCode("pob")?.id, "pt-BR");
-  assertEquals(fromStremioCode("por")?.id, "pt-PT");
-  assertEquals(fromStremioCode("eng")?.id, "en");
+  assertEquals(fromIso3Code("pob")?.id, "pt-BR");
+  assertEquals(fromIso3Code("por")?.id, "pt-PT");
+  assertEquals(fromIso3Code("eng")?.id, "en");
   assertEquals(findLang("por")?.id, "pt-PT");
   assertEquals(autoSubsCode("pt-BR"), "por");
   assertEquals(autoSubsCode("pt-PT"), "pot");
-  assertEquals(stremioCodeToGoogle("eng"), "en");
-  assertEquals(stremioCodeToGoogle("pob"), "pt-BR");
-  assertEquals(stremioCodeToGoogle("spa"), "es");
-  assertEquals(stremioCodeToGoogle("unknown"), "auto");
+  assertEquals(iso3CodeToGoogle("eng"), "en");
+  assertEquals(iso3CodeToGoogle("pob"), "pt-BR");
+  assertEquals(iso3CodeToGoogle("spa"), "es");
+  assertEquals(iso3CodeToGoogle("unknown"), "auto");
 });
 
 Deno.test("config: defaults and env overrides", () => {

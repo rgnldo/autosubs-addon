@@ -33,7 +33,7 @@ import {
   stripControlChars,
   textResponse,
 } from "./http.ts";
-import { langOr, stremioCodeToGoogle } from "./languages.ts";
+import { iso3CodeToGoogle, langOr } from "./languages.ts";
 import {
   fetchSourceSubtitle,
   normalizeSourceUrl,
@@ -208,8 +208,7 @@ export function buildManifest(
     id: ADDON_ID,
     version: ADDON_VERSION,
     name: ADDON_NAME,
-    description:
-      `Legendas traduzidas automaticamente para ${lang.native}. ${engineDescription}. Stremio e Nuvio.`,
+    description: `Legendas traduzidas automaticamente para ${lang.native}. ${engineDescription}.`,
     logo: `${base}/assets/logo.png`,
     resources: ["subtitles"],
     types: ["movie", "series"],
@@ -283,7 +282,7 @@ async function listSubtitles(
           entries.push({
             id: `autosubs:${item.id}`,
             url: `${base}/${configSegment}/autosubs/${itemToken}.srt`,
-            lang: trackLang.stremio,
+            lang: trackLang.iso3,
             label: autoSubsTrackLabel(
               String(item.name ?? item.label ?? item.release ?? ""),
               item.state,
@@ -308,7 +307,7 @@ async function listSubtitles(
     const entries: SubtitleEntry[] = [];
     for (let i = 0; i < selected.length; i++) {
       const candidate = selected[i];
-      const sourceGoogle = stremioCodeToGoogle(candidate.langCode);
+      const sourceGoogle = iso3CodeToGoogle(candidate.langCode);
       const payload = {
         u: candidate.url,
         s: sourceGoogle,
@@ -320,7 +319,7 @@ async function listSubtitles(
       entries.push({
         id: `public:${i}:${candidate.id}`,
         url: `${base}/srt/${token}.srt`,
-        lang: language.stremio,
+        lang: language.iso3,
         label: publicTrackLabel(candidate.name, config.dual),
       });
     }

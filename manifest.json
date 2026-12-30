@@ -1,0 +1,22 @@
+{
+  "id": "org.rgnldo.autosubs.translator",
+  "version": "1.0.0",
+  "name": "AutoSubs Tradutor",
+  "description": "Legendas traduzidas automaticamente para Português (Brasil). Tradução pública gratuita (adicione sua chave Auto-Subs para usar a IA oficial).",
+  "logo": "https://rgnldo.github.io/autosubs-addon/assets/logo.png",
+  "resources": [
+    "subtitles"
+  ],
+  "types": [
+    "movie",
+    "series"
+  ],
+  "idPrefixes": [
+    "tt"
+  ],
+  "catalogs": [],
+  "behaviorHints": {
+    "configurable": true,
+    "configurationRequired": false
+  }
+}

@@ -1,5 +1,6 @@
 import { decodeBase64UrlText, encodeBase64UrlText, stripControlChars } from "./http.ts";
 import { DEFAULT_TARGET_LANG, normalizeLang } from "./languages.ts";
+import fileConfig from "../config.json" with { type: "json" };
 
 export const ADDON_ID = "org.rgnldo.autosubs.translator";
 export const ADDON_NAME = "AutoSubs Tradutor";
@@ -92,17 +93,38 @@ function boolValue(value: unknown, fallback: boolean): boolean {
   return fallback;
 }
 
-function baseFromEnv(env: Env): AddonConfig {
+/**
+ * Defaults stored in the repository's root `config.json` (the JSON file kept
+ * on GitHub). The `key` field is intentionally ignored here: a key committed
+ * to a public repository must never become a server default.
+ */
+function fileBase(): AddonConfig {
+  const raw = (fileConfig && typeof fileConfig === "object" && !Array.isArray(fileConfig))
+    ? fileConfig as Record<string, unknown>
+    : {};
   return {
     v: CONFIG_VERSION,
-    engine: normalizeEngine(env.DEFAULT_ENGINE, "auto"),
-    lang: normalizeLang(env.DEFAULT_TARGET_LANG, DEFAULT_TARGET_LANG),
+    engine: normalizeEngine(raw.engine, "auto"),
+    lang: normalizeLang(raw.lang, DEFAULT_TARGET_LANG),
+    key: "",
+    dual: boolValue(raw.dual, false),
+    hearing: boolValue(raw.hearing, true),
+    max: sanitizeMax(raw.max, 3),
+  };
+}
+
+function baseFromEnv(env: Env): AddonConfig {
+  const base = fileBase();
+  return {
+    v: CONFIG_VERSION,
+    engine: normalizeEngine(env.DEFAULT_ENGINE, base.engine),
+    lang: normalizeLang(env.DEFAULT_TARGET_LANG, base.lang),
     // The server-side key is deliberately never copied into the config object;
     // it is looked up at request time so it never leaks into install URLs.
     key: "",
-    dual: envBool(env, "DEFAULT_DUAL", false),
-    hearing: envBool(env, "DEFAULT_HEARING", true),
-    max: envInt(env, "MAX_PUBLIC_TRACKS", 3, 1, 5),
+    dual: envBool(env, "DEFAULT_DUAL", base.dual),
+    hearing: envBool(env, "DEFAULT_HEARING", base.hearing),
+    max: envInt(env, "MAX_PUBLIC_TRACKS", base.max, 1, 5),
   };
 }
 

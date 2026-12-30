@@ -1,4 +1,4 @@
-// Generated from public/assets/logo.svg and logo.png. Keep both in sync.
+// Generated from assets/logo.svg and logo.png. Keep both in sync.
 
 export const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="AutoSubs Tradutor">
   <defs>
